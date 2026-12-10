@@ -21,6 +21,19 @@ The archive is private and not necessary to view the map. Source paths and SHA-2
 
 ## Browser checks
 
-Pending: desktop and narrow viewport; search, no-results state, selection and reset; attribution; keyboard list interaction; missing map-library fallback. Do not mark the demo browser-verified until those checks have actually run.
+The [hosted map](https://henryb-gis.github.io/st-andrews-bus-map/) was reviewed on 10 December 2026 in the ChatGPT in-app browser. GitHub Pages build/deployment [48617055202](https://github.com/HenryB-GIS/st-andrews-bus-map/actions/runs/48617055202) passed from commit `d1b1d65db42506e5559b7283bc3a009070b14b49`.
 
-On 10 December 2026 the automated browser could not reach the local HTTP preview (connection timeout). A direct file preview was then rejected by the browser's URL policy. No interactive or visual pass is claimed. The next step is to review the page in an accessible HTTP preview or manually in a local browser, then enable public hosting once the review passes. No browser/network security settings were changed.
+| Check | Observed result |
+| --- | --- |
+| Initial desktop view | Basemap, stop markers, 121-stop list and attribution visible |
+| Search by name/street | Abbey Street returns three records: the named stop and two Byre Theatre stops on that street |
+| Search by identifier | 34343567 returns one Abbey Street record |
+| Keyboard selection | Enter on the list button opens the matching popup with stop ID and historical label |
+| No results | An unmatched query shows zero results and a helpful message |
+| Reset | Show all stops clears the search and restores the 121-record list and full map extent |
+| Narrow layout | Map, controls and list stack readably; search and selection work; measured page and scroll widths both 416 CSS pixels |
+| Runtime diagnostics | No errors or warnings captured during the reviewed interactions |
+
+The narrow viewport was requested as 390 × 844; the embedded browser reported a 416 CSS-pixel page width. This is a responsive check, not a physical-device certification. Failure messages for unavailable Leaflet, tiles or stop data were inspected in code but were not deliberately triggered in the live browser. No screen-reader or exhaustive accessibility audit is claimed.
+
+An earlier local preview was blocked by a connection timeout and the browser's file-URL policy. The hosted HTTPS review above resolves that preview blocker without changing browser/network security settings.
