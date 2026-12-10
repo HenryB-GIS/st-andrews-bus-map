@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <meta name="description" content="Henry Briscoe's historical St Andrews bus-stop webmap: preparing and checking public transport data for a Leaflet map.">
+  <title>St Andrews bus stops · Henry Briscoe</title>
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="">
+  <link rel="stylesheet" href="style.css">
+  <script defer src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
+  <script defer src="data/stops.js"></script>
+  <script defer src="app.js"></script>
+</head>
+<body>
+  <a class="skip" href="#stop-list">Skip to stop list</a>
+  <header>
+    <nav><a href="https://henryb-gis.github.io/">Henry Briscoe · GIS portfolio</a><a href="https://github.com/HenryB-GIS/st-andrews-bus-map">Project &amp; source</a></nav>
+    <p class="eyebrow">A small data-to-web case study</p>
+    <h1>Bus stops in St Andrews</h1>
+    <p class="intro">Turning public transport records into a map you can explore. Search the stops, select a location, and see the street and stop identifier.</p>
+    <p class="notice"><strong>Historical snapshot · 2024 coursework.</strong> These locations have not been refreshed. This is a portfolio demonstration, not a journey planner or live service map.</p>
+  </header>
+  <main>
+    <section class="explorer" aria-label="Explore bus stops">
+      <aside>
+        <h2>Find a stop</h2>
+        <label for="search">Stop name, street or identifier</label>
+        <input id="search" type="search" placeholder="Try Abbey Street" autocomplete="off">
+        <p id="count" role="status" aria-live="polite">Loading the archived stop list…</p>
+        <ul id="stop-list" tabindex="-1"></ul>
+        <p><a href="data/stops.geojson">Download the stop locations (GeoJSON)</a></p>
+      </aside>
+      <div class="map-panel">
+        <div class="map-toolbar"><button id="reset" type="button">Show all stops</button><span>Blue dots: archived stops</span></div>
+        <div id="map" aria-label="Map of archived St Andrews bus stops"></div>
+        <p id="map-status" role="status">Loading map. The stop list and GeoJSON download are also available.</p>
+      </div>
+    </section>
+    <section class="story">
+      <div><h2>What I did</h2><p>For my UNIGIS cartography assignment, I selected St Andrews records from a NaPTAN download, checked their positions in ArcGIS Pro and adapted a course Leaflet framework. I also explored matching route information manually.</p></div>
+      <div><h2>What was checked</h2><p>The portfolio audit matched all 121 submitted stops to the archived source by identifier, name and coordinates. This is the original selection, not a claim that every stop in town is represented.</p></div>
+      <div><h2>About this edition</h2><p>This 2026 edition adds search, clearer context and data checks with AI assistance. It shows verified NaPTAN fields; the original manually joined route numbers are omitted. The original assignment and later changes are explained in the repository.</p></div>
+    </section>
+    <noscript><p class="notice">JavaScript is required for the interactive map and list. You can still <a href="data/stops.geojson">download the stop locations</a> and read the project explanation.</p></noscript>
+  </main>
+  <footer><p>Stops: Department for Transport, NaPTAN. Contains public sector information licensed under the <a href="https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/">Open Government Licence v3.0</a>. Basemap: © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a>; current basemap, historical stop overlay.</p><p><a href="https://github.com/HenryB-GIS/st-andrews-bus-map/blob/main/docs/provenance.md">Sources and limitations</a> · <a href="https://www.openstreetmap.org/fixthemap">Report a basemap issue</a> · <a href="https://github.com/HenryB-GIS">Contact via GitHub</a></p></footer>
+</body>
+</html>

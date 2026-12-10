@@ -1,0 +1,31 @@
+{
+  "audit_date": "2026-12-09",
+  "snapshot": "2024 coursework; exact download day unknown",
+  "selected_stops": 121,
+  "archived_source_rows": 196,
+  "unique_identifiers": 121,
+  "matched_source_records": 121,
+  "archived_status": "active",
+  "stop_types": {
+    "BCQ": 1,
+    "BCS": 5,
+    "BCT": 115
+  },
+  "coordinates_and_names_match_archived_source": true,
+  "scope": "Original submitted selection, not an assertion of town-wide completeness",
+  "excluded": "Routes: manually joined bustimes.org data not independently verified",
+  "sources": [
+    {
+      "path": "Assignment 4/StAndrewsStops.csv",
+      "sha256": "3453eb109d9988ed52d2379e4824f22680eef72ce9c2828fd8335e55c827190a"
+    },
+    {
+      "path": "VISCARTO_Briscoe_108478/Assignment 4/CleanedStAndrewsStops.csv",
+      "sha256": "25540a0ed0cd55b1dda6d7b381ecee9c1f7c22d246f834edd09f8764b0ea1364"
+    },
+    {
+      "path": "VISCARTO_Briscoe_108478/Assignment 4/Assignment_4_Leaflet/data/bus_stops.geojson",
+      "sha256": "cba6d0b18118ac125ff30d795fb7a99f0924fb93118c16459505f286a55392ea"
+    }
+  ]
+}
