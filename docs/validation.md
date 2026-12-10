@@ -22,3 +22,5 @@ The archive is private and not necessary to view the map. Source paths and SHA-2
 ## Browser checks
 
 Pending: desktop and narrow viewport; search, no-results state, selection and reset; attribution; keyboard list interaction; missing map-library fallback. Do not mark the demo browser-verified until those checks have actually run.
+
+On 10 December 2026 the automated browser could not reach the local HTTP preview (connection timeout). A direct file preview was then rejected by the browser's URL policy. No interactive or visual pass is claimed. The next step is to review the page in an accessible HTTP preview or manually in a local browser, then enable public hosting once the review passes. No browser/network security settings were changed.
