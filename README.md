@@ -1,33 +1,38 @@
-# St Andrews bus-stop map
+# St Andrews bus stops: from public data to an interactive map
 
-**Status: private preparation repository.** The original coursework was completed; this repository is being prepared for a reviewed portfolio edition. It currently contains the project scope and publication checklist, not a runnable analytical release.
+I prepared a selection of St Andrews bus-stop records, checked their locations and turned them into a Leaflet webmap for my UNIGIS cartography coursework. This portfolio edition makes the historical selection easier to explore and documents the checks behind it.
 
-## The question
+**121 archived stops · searchable map · original work from 2024.** This is a historical demonstration, not current travel information. The portfolio edition was prepared in December 2026 with AI assistance.
 
-How can public transport stop data become a simple interactive map?
+**Status:** runnable draft in a private repository; public hosting has not yet been enabled.
 
-## Original work
+## Explore it
 
-I adapted a Leaflet course framework, prepared NaPTAN stop data, used AI-assisted filtering and route-data extraction, and manually checked the data matching.
+Download the repository and, from its folder, run:
 
-Source: UNIGIS Visualisation and Cartography, assignment 4, University of Salzburg. Original reports and source material remain in the private coursework archive.
+```console
+python -m http.server 8000 --bind 127.0.0.1
+```
 
-## Planned portfolio edition
+Open **http://localhost:8000**. Search a stop name, street or identifier; select a result to inspect its location. The stop list and GeoJSON download also provide access to the data. The map uses Leaflet 1.9.4 and OpenStreetMap tiles, so displaying it requires internet access.
 
-A small historical webmap demonstration with source dates, attribution and clear popups.
+## What this demonstrates
 
-## Before publication
+- Preparing public transport data for a small web application.
+- Checking identifiers, coordinates and attributes against an archived source.
+- Explaining the distinction between historical data and current services.
+- Presenting a map with a searchable list, keyboard controls and fallback messages.
 
-- [ ] Recover the submitted HTML, JavaScript and data; record the original date.
-- [ ] Use HTTPS and an appropriately supported basemap.
-- [ ] Check stop identifiers, manual joins, attribution and redistribution terms.
-- [ ] Label route information as a historical snapshot, not live service information.
-- [ ] Check keyboard/mobile use and provide a clear fallback if map tiles cannot load.
+The audit matched **all 121 selected records** to the archived NaPTAN extract. Their names and coordinates also match the submitted CSV and GeoJSON. There are no duplicate identifiers. This verifies consistency with that source; it does not establish that the selection contains every stop in town or that the locations are current.
 
-## Contribution and provenance
+## Original work and later revision
 
-The published edition will distinguish my original coursework, course-provided methods, third-party tools and any AI assistance. Corrections and extensions made during portfolio preparation will be identified as later revisions. No claim is made here that the original workflows have been independently rerun or validated.
+In 2024 I selected and cleaned the records, checked positions in ArcGIS Pro, manually matched route information and adapted a supplied Leaflet framework. My report acknowledges AI assistance with the data-preparation scripts.
 
-Data, maps and third-party material will only be included once their publication scope and attribution have been established. No licence for source datasets is implied by this repository.
+The 2026 edition adds a new interface, search, source checks and clearer context with AI assistance. It retains the original stop locations. The manually joined route numbers are omitted because their matches have not been independently verified. These changes are not presented as original assessed code.
 
-[Published portfolio](https://henryb-gis.github.io/) · [GitHub profile](https://github.com/HenryB-GIS)
+[Sources and contribution](docs/provenance.md) · [Validation and recovery instructions](docs/validation.md) · [Audit receipt](data/audit.json) · [GeoJSON](data/stops.geojson)
+
+Stop data: Department for Transport, NaPTAN. Contains public sector information licensed under the [Open Government Licence v3.0](https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/). Basemap: © [OpenStreetMap contributors](https://www.openstreetmap.org/copyright). The repository does not redistribute course materials or the original icon.
+
+[Portfolio](https://henryb-gis.github.io/) · [GitHub profile](https://github.com/HenryB-GIS)
