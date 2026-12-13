@@ -4,11 +4,13 @@ I prepared a selection of St Andrews bus-stop records, checked their locations a
 
 **121 archived stops · searchable map · original work from 2024.** This is a historical demonstration, not current travel information. The portfolio edition was prepared in December 2026 with AI assistance.
 
-**Status:** runnable draft in a private repository; public hosting has not yet been enabled.
+**[Explore the live map →](https://henryb-gis.github.io/st-andrews-bus-map/)**
+
+Published and browser-checked on 10 December 2026. Search, stop selection, keyboard activation, reset and the narrow layout were checked on the hosted edition. [Validation details](docs/validation.md).
 
 ## Explore it
 
-Download the repository and, from its folder, run:
+Use the live map above, or download the repository and, from its folder, run:
 
 ```console
 python -m http.server 8000 --bind 127.0.0.1
