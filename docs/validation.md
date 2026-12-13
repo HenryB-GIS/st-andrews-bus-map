@@ -37,3 +37,9 @@ The [hosted map](https://henryb-gis.github.io/st-andrews-bus-map/) was reviewed 
 The narrow viewport was requested as 390 × 844; the embedded browser reported a 416 CSS-pixel page width. This is a responsive check, not a physical-device certification. Failure messages for unavailable Leaflet, tiles or stop data were inspected in code but were not deliberately triggered in the live browser. No screen-reader or exhaustive accessibility audit is claimed.
 
 An earlier local preview was blocked by a connection timeout and the browser's file-URL policy. The hosted HTTPS review above resolves that preview blocker without changing browser/network security settings.
+
+## Repeatable checks added on 12 December
+
+The data loaded by the browser must match the GeoJSON download. The tests compare the two files, check the 121 identifiers and audit counts, restrict exported properties to the five approved fields and check longitude and latitude against the study extent. Synthetic import cases cover duplicated source records, changed coordinates, leading zeroes, exclusion of a route field and protection of the input folder.
+
+These checks run in GitHub Actions alongside JavaScript syntax checks. The archived source files remain private. To repeat the historical comparison, the original inputs are still required.

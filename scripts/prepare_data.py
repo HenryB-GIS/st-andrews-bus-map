@@ -12,6 +12,10 @@ from pathlib import Path
 
 
 def prepare(archive, output):
+    archive = archive.resolve()
+    output = output.resolve()
+    if output.is_relative_to(archive):
+        raise ValueError('Choose an output directory outside the coursework archive')
     raw_path = archive / 'Assignment 4/StAndrewsStops.csv'
     candidates = [p.parent for p in archive.glob('*/Assignment 4/CleanedStAndrewsStops.csv')
                   if p.is_file()]
@@ -32,6 +36,8 @@ def prepare(archive, output):
         index[row['NaptanCode'].removesuffix('.0')].append(row)
     geo_index = {str(f['properties']['NaptanCode']): f for f in original_geo['features']}
     ids = [r['NaptanCode'] for r in selected]
+    if not ids or any(not code.strip() for code in ids):
+        raise ValueError('Empty selection or missing stop identifier')
     if len(ids) != len(set(ids)) or len(geo_index) != len(original_geo['features']):
         raise ValueError('Duplicate stop identifiers')
     if set(ids) != set(geo_index):

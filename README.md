@@ -27,6 +27,12 @@ Open **http://localhost:8000**. Search a stop name, street or identifier; select
 
 The audit matched **all 121 selected records** to the archived NaPTAN extract. Their names and coordinates also match the submitted CSV and GeoJSON. There are no duplicate identifiers. This verifies consistency with that source; it does not establish that the selection contains every stop in town or that the locations are current.
 
+## Why use stop identifiers?
+
+The 121 stops have just **73 distinct common names**. Searching for Abbey Street finds one stop with that name and two different Byre Theatre stops on that street. A join on the name alone could confuse the two Byre Theatre records. The preparation script matches the archived identifier and checks the location and labels separately.
+
+Run `python -m unittest discover -s tests -v` with Python 3.11 or later. [The tests](tests/test_snapshot.py) check the published files and exercise the preparation script on invented inputs. No private coursework is needed.
+
 ## Original work and later revision
 
 In 2024 I selected and cleaned the records, checked positions in ArcGIS Pro, manually matched route information and adapted a supplied Leaflet framework. My report acknowledges AI assistance with the data-preparation scripts.
