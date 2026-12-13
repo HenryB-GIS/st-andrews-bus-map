@@ -68,7 +68,8 @@ async function exercise(browser, failure, width) {
       await page.locator('#reset').click();
       assert.equal(await buttons.count(), 121);
       assert.equal(await search.inputValue(), '');
-      assert.equal(await popup.count(), 0);
+      // Leaflet may keep the closing popup in the DOM during its fade.
+      await popup.waitFor({state:'detached'});
     }
   }
   assert.deepEqual(errors, []);

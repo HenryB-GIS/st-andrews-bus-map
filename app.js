@@ -75,7 +75,8 @@
     (lastResult || search).focus();
   });
   if (window.L) {
-    map = L.map('map',{scrollWheelZoom:false,minZoom:11,maxZoom:18});
+    map = L.map('map',{scrollWheelZoom:false,minZoom:11,maxZoom:18,
+      fadeAnimation:!reducedMotion,zoomAnimation:!reducedMotion,markerZoomAnimation:!reducedMotion});
     const tiles = L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{
       maxZoom:19, attribution:'&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a>'
     });
