@@ -13,7 +13,7 @@
   <script defer src="app.js"></script>
 </head>
 <body>
-  <a class="skip" href="#stop-list">Skip to stop list</a>
+  <a class="skip" href="#search">Skip to stop search</a>
   <header>
     <nav><a href="https://henryb-gis.github.io/">Henry Briscoe · GIS portfolio</a><a href="https://github.com/HenryB-GIS/st-andrews-bus-map">Project &amp; source</a></nav>
     <p class="eyebrow">A small data-to-web case study</p>
@@ -28,12 +28,13 @@
         <label for="search">Stop name, street or identifier</label>
         <input id="search" type="search" placeholder="Try Abbey Street" autocomplete="off">
         <p id="count" role="status" aria-live="polite">Loading the archived stop list…</p>
+        <a class="skip" href="#after-results">Skip the results</a>
         <ul id="stop-list" tabindex="-1"></ul>
-        <p><a href="data/stops.geojson">Download the stop locations (GeoJSON)</a></p>
+        <p><a id="after-results" href="data/stops.geojson">Download the stop locations (GeoJSON)</a></p>
       </aside>
       <div class="map-panel">
-        <div class="map-toolbar"><button id="reset" type="button">Show all stops</button><span>Blue dots: archived stops</span></div>
-        <div id="map" aria-label="Map of archived St Andrews bus stops"></div>
+        <div class="map-toolbar"><button id="back" type="button" hidden>Back to results</button><button id="reset" type="button">Show all stops</button><span>Blue dots: archived stops</span></div>
+        <div id="map" role="region" aria-label="Map of archived St Andrews bus stops"></div>
         <p id="map-status" role="status">Loading map. The stop list and GeoJSON download are also available.</p>
       </div>
     </section>

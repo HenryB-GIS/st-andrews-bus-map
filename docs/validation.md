@@ -43,3 +43,11 @@ An earlier local preview was blocked by a connection timeout and the browser's f
 The data loaded by the browser must match the GeoJSON download. The tests compare the two files, check the 121 identifiers and audit counts, restrict exported properties to the five approved fields and check longitude and latitude against the study extent. Synthetic import cases cover duplicated source records, changed coordinates, leading zeroes, exclusion of a route field and protection of the input folder.
 
 These checks run in GitHub Actions alongside JavaScript syntax checks. The archived source files remain private. To repeat the historical comparison, the original inputs are still required.
+
+## Browser regression checks
+
+The [Chrome test](../tests/browser.cjs) uses the committed page and stop data. It supplies Leaflet 1.9.4 from the npm package and substitutes an empty tile for the external basemap. It checks keyboard search, mobile navigation back to the selected result, reset, no matches and failure of each of the three data or map resources. It makes no requests to the live tile service.
+
+The searchable list provides keyboard access to every stop. Marker icons do not duplicate all 121 tab stops. The tests cover browser behaviour with simulated resource failures. Real service availability and screen-reader output need separate checks.
+
+To repeat locally with Chrome and Node.js installed, run `npm install --no-save --no-package-lock --ignore-scripts playwright-core@1.55.1 leaflet@1.9.4`, then `node tests/browser.cjs`. The app itself still needs no build step.

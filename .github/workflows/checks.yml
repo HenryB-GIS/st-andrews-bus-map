@@ -12,3 +12,10 @@ jobs:
           persist-credentials: false
       - run: python3 -m unittest discover -s tests -v
       - run: node --check app.js && node --check data/stops.js
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Exercise the page in Chrome
+        run: |
+          npm install --prefix "$RUNNER_TEMP/browser" --no-audit --no-fund --ignore-scripts playwright-core@1.55.1 leaflet@1.9.4
+          NODE_PATH="$RUNNER_TEMP/browser/node_modules" node tests/browser.cjs

@@ -6,10 +6,15 @@
   const list = document.getElementById('stop-list');
   const search = document.getElementById('search');
   const reset = document.getElementById('reset');
-  if (!window.STOPS || !Array.isArray(window.STOPS.features)) {
+  const panel = document.querySelector('.map-panel');
+  const back = document.getElementById('back');
+  let lastResult;
+  if (!Array.isArray(window.STOPS?.features) || !window.STOPS.features.length) {
+    search.disabled = true;
+    document.getElementById('map').hidden = true;
     status.textContent = 'The archived data could not load. Use the GeoJSON download or visit the repository.';
     count.textContent = 'Stop data unavailable.';
-    reset.disabled = true;
+    document.querySelector('.map-toolbar').hidden = true;
     return;
   }
   const stops = [...window.STOPS.features].sort((a,b) => a.properties.CommonName.localeCompare(b.properties.CommonName) || a.properties.NaptanCode.localeCompare(b.properties.NaptanCode));
@@ -32,14 +37,22 @@
   function selectStop(stop) {
     if (!map) return;
     const [lon,lat] = stop.geometry.coordinates;
-    map.setView([lat,lon],17,{animate:!reducedMotion});
+    // Centre first so Leaflet measures the popup at its final zoom.
+    map.setView([lat,lon],17,{animate:false});
     markers.get(stop.properties.NaptanCode).openPopup();
+    if (window.matchMedia('(max-width: 720px)').matches) {
+      back.hidden = false;
+      back.focus({preventScroll:true});
+      panel.scrollIntoView({block:'start'});
+    }
   }
   function renderList() {
     const query = search.value.trim().toLocaleLowerCase();
     const visible = stops.filter(s => [s.properties.CommonName,s.properties.Street,s.properties.NaptanCode].join(' ').toLocaleLowerCase().includes(query));
     list.replaceChildren();
-    count.textContent = `${visible.length} of ${stops.length} archived stops. Search filters this list; all stops remain on the map.`;
+    lastResult = null;
+    back.hidden = true;
+    count.textContent = `${visible.length} of ${stops.length} archived stops.${map ? " All stops remain on the map." : ""}`;
     for (const stop of visible) {
       const item = document.createElement('li');
       const button = document.createElement(map ? 'button' : 'div');
@@ -48,13 +61,19 @@
       const detail = document.createElement('small');
       detail.textContent = `${stop.properties.Street} · ${stop.properties.NaptanCode}`;
       button.append(detail);
-      if (map) button.addEventListener('click',() => selectStop(stop));
+      if (map) button.addEventListener('click', () => {
+        lastResult = button;
+        selectStop(stop);
+      });
       item.append(button); list.append(item);
     }
     if (!visible.length) {
       const item = document.createElement('li');item.textContent = 'No matching stop. Try a street name or clear the search.';list.append(item);
     }
   }
+  back.addEventListener('click', () => {
+    (lastResult || search).focus();
+  });
   if (window.L) {
     map = L.map('map',{scrollWheelZoom:false,minZoom:11,maxZoom:18});
     const tiles = L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{
@@ -68,7 +87,8 @@
       pointToLayer:(feature,latlng) => L.marker(latlng,{
         icon:L.divIcon({className:'stop-dot',iconSize:[12,12],iconAnchor:[6,6]}),
         title:feature.properties.CommonName + ' · ' + feature.properties.NaptanCode,
-        alt:feature.properties.CommonName,keyboard:true
+        // The same 121 stops are keyboard buttons in the searchable list.
+        alt:feature.properties.CommonName,keyboard:false
       }),
       onEachFeature:(feature,marker) => {
         marker.bindPopup(popupFor(feature));
@@ -80,7 +100,8 @@
     reset.addEventListener('click',() => {search.value='';renderList();map.closePopup();map.fitBounds(bounds,{animate:!reducedMotion});});
   } else {
     status.textContent = 'The map library could not load. The searchable stop list and GeoJSON download still work.';
-    reset.disabled = true;
+    document.getElementById('map').hidden = true;
+    document.querySelector('.map-toolbar').hidden = true;
   }
   search.addEventListener('input',renderList);
   renderList();
